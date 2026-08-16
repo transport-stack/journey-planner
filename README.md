@@ -35,21 +35,82 @@ poetry run python manage.py runserver  # for linux machines
 poetry run python ./manage.py runserver  # for windows machines
 ```
 
-# Dependecies  
-## Build Dependecies
+# Environment Configuration
+
+The service loads environment variables from `.env` files in the `envs/` directory at startup.
+Each module has its own env file. To configure the service, edit the appropriate env files in `envs/`:
+
+## Common (`envs/.env.modules.common.dev`)
+
+| Variable | Description | Example |
+|---|---|---|
+| `ALL_STOPS_PATH` | Path to merged transit stops CSV | `data/meta/merged_stops.csv` |
+| `LOCATION` | Service region identifier | `DELHI_NCR` |
+| `X_API_KEY` | API key(s) for request authentication | `["key"]` |
+| `DEBUG` | Enable/disable Django debug mode | `False` |
+
+## Bus (`envs/.env.module.bus.dev`)
+
+| Variable | Description |
+|---|---|
+| `ZERO_HOP_DB_PATH` | SQLite DB for direct (zero-hop) bus routes |
+| `BUS_SCHEDULE_DB_PATH` | SQLite DB for bus schedules |
+| `BUS_ROUTES_DATA_PATH` | GTFS `routes.txt` for buses |
+| `BUS_STOPS_PATH` | GTFS `stops.txt` for buses |
+| `BUS_GRAPH_PATH` | Pickle file for one-hop NetworkX graph |
+| `CLUSTER_DETAILS_PATH` | Pre-computed cluster details (numpy) |
+
+> See `envs/.env.module.bus.dev` for the full list of bus-related paths.
+
+## Metro (`envs/.env.module.metro.dev`)
+
+| Variable | Description |
+|---|---|
+| `METRO_SCHEDULE_DB_PATH` | SQLite DB for metro schedules |
+| `METRO_FARE_FILE_PATH` | Pre-computed metro fare data (numpy) |
+| `METRO_STOPS_PATH` | GTFS `stops.txt` for metro |
+| `METRO_ROUTES_PATH` | GTFS `routes.txt` for metro |
+
+## NCRTC (`envs/.env.module.ncrtc.dev`)
+
+| Variable | Description |
+|---|---|
+| `NCRTC_SCHEDULE_DB_PATH` | SQLite DB for NCRTC schedules |
+| `NCRTC_STOPS_PATH` | GTFS `stops.txt` for NCRTC |
+| `NCRTC_ROUTES_PATH` | GTFS `routes.txt` for NCRTC |
+
+> **Note:** The `data/` directory (gitignored) must be populated with GTFS data files,
+> pre-computed SQLite databases, and numpy/pickle arrays before running the service.
+
+# Dependencies
+## Build Dependencies
 - python = "^3.10"
 - django = "^5.0.2"
+- djangorestframework = "^3.14"
+- drf-spectacular = "^0.27.2"
+- django-cors-headers = "^4.4.0"
+- django-cprofile-middleware = "^1.0.5"
 - geopy = "^2.4.1"
+- geopandas = "^0.14.3"
+- shapely = "^2.0.3"
+- pandas = "^2.2.0"
+- networkx = "^3.3"
+- requests = "^2.26.0"
+- requests-futures = "^1.0.1"
+- aiohttp = "^3.9.3"
+- python-dotenv = "^1.0.1"
+- click = "^8.1.7"
+- polyline = "^2.0.2"
+- scikit-learn = "^1.4.1.post1"
+- pandasql = "^0.7.3"
 
-## Testing Dependecies
+## Testing Dependencies
 - pytest = "^8.0.0"
 - black = "^22.1.0"
 - flake8 = "^4.0.1"
 - mypy = "^0.910"
 - isort = "^5.10.3"
 - pylint = "^2.11.1"
-
-
 
 # Integration
 The api has the following endpoint:
